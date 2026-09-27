@@ -21,7 +21,6 @@ A transparent, tamper-proof voting system built on Ethereum using Solidity. This
 |--------------|-----------------------|
 | Smart Contract | Solidity ^0.8.20    |
 | Framework    | Hardhat               |
-| Testing      | Hardhat + Chai        |
 | Network      | Ethereum / any EVM chain |
 
 ---
@@ -86,9 +85,10 @@ VotingSystem.sol
 ### Installation
 
 ```bash
-git clone https://github.com/your-username/voting-system.git
-cd voting-system
+git clone https://github.com/Kikobazz123/learn-voting-system.git
+cd learn-voting-system
 npm install
+cp .env.example .env
 ```
 
 ### Compile
@@ -97,16 +97,14 @@ npm install
 npx hardhat compile
 ```
 
-### Run Tests
+### Tests
 
-```bash
-npx hardhat test
-```
+There is no automated test suite yet; `npx hardhat test` finds nothing to run.
 
 ### Deploy (Local)
 
 ```bash
-# Terminal 1 — start local node
+# Terminal 1 — start a local node (serves LOCAL_RPC_URL from .env)
 npx hardhat node
 
 # Terminal 2 — deploy
@@ -115,11 +113,7 @@ npx hardhat run scripts/deploy.js --network localhost
 
 ### Deploy (Testnet — e.g. Sepolia)
 
-1. Create a `.env` file:
-```env
-SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_KEY
-PRIVATE_KEY=your_wallet_private_key
-```
+1. Fill in `SEPOLIA_RPC_URL` and `PRIVATE_KEY` in `.env` (use a throwaway testnet wallet).
 
 2. Run:
 ```bash
